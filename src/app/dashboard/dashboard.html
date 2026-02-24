@@ -1,0 +1,50 @@
+<!-- Navbar -->
+<nav class="navbar navbar-dark bg-dark px-3">
+  <span class="navbar-brand mb-0 h1">AuthApp Dashboard</span>
+  <button class="btn btn-danger" (click)="logout()">Logout</button>
+</nav>
+
+<!-- Main Container -->
+<div class="container mt-4">
+
+  <!-- Welcome Section -->
+  <div class="alert alert-success text-center">
+    <h4>Welcome to Dashboard 🎉</h4>
+    <p>You have successfully logged in.</p>
+  </div>
+
+  <!-- Cards Section -->
+  <div class="row">
+
+    <div class="col-md-4">
+      <div class="card shadow mb-4">
+        <div class="card-body text-center">
+          <h5 class="card-title">Users</h5>
+          <p class="card-text">Manage all registered users</p>
+          <button class="btn btn-primary w-100">View Users</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow mb-4">
+        <div class="card-body text-center">
+          <h5 class="card-title">Profile</h5>
+          <p class="card-text">View and update your profile</p>
+          <button class="btn btn-success w-100">Edit Profile</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow mb-4">
+        <div class="card-body text-center">
+          <h5 class="card-title">Settings</h5>
+          <p class="card-text">Application configuration</p>
+          <button class="btn btn-warning w-100">Settings</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

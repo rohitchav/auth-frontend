@@ -1,0 +1,35 @@
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+  <div class="card shadow p-4 col-md-4 mx-auto">
+    <h3 class="text-center mb-3">Register</h3>
+
+    <form #form="ngForm" (ngSubmit)="register(form)">
+
+      <div class="mb-3">
+        <input type="text" class="form-control"
+          placeholder="Name"
+          [(ngModel)]="user.name"
+          name="name" required>
+      </div>
+
+      <div class="mb-3">
+        <input type="email" class="form-control"
+          placeholder="Email"
+          [(ngModel)]="user.email"
+          name="email" required>
+      </div>
+
+      <div class="mb-3">
+        <input type="password" class="form-control"
+          placeholder="Password"
+          [(ngModel)]="user.password"
+          name="password" required>
+      </div>
+
+      <button class="btn btn-success w-100">Register</button>
+    </form>
+
+    <div class="text-center mt-3">
+      <a routerLink="/">Already have account?</a>
+    </div>
+  </div>
+</div>
