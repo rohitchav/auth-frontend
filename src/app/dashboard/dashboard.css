@@ -1,0 +1,59 @@
+.sidebar {
+  width: 240px;
+  transition: 0.3s;
+  min-height: 100vh;
+}
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.nav-link {
+  color: #ccc;
+  border-radius: 6px;
+  padding: 10px;
+  transition: 0.2s;
+}
+
+.nav-link:hover {
+  background: #343a40;
+  color: #fff;
+}
+
+.active-item .nav-link {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.main {
+  transition: 0.3s;
+}
+
+/* Cards hover effect */
+.hover-card {
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.hover-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Empty box */
+.empty-box {
+  border: 2px dashed #ddd;
+  padding: 40px;
+  border-radius: 10px;
+}
+
+/* Notification animation */
+.notification-icon {
+  cursor: pointer;
+}
+
+.notification-icon:hover {
+  transform: scale(1.2);
+}
+.dropdown-item {
+  cursor: pointer;
+}

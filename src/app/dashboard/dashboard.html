@@ -1,50 +1,72 @@
-<!-- Navbar -->
-<nav class="navbar navbar-dark bg-dark px-3">
-  <span class="navbar-brand mb-0 h1">AuthApp Dashboard</span>
-  <button class="btn btn-danger" (click)="logout()">Logout</button>
-</nav>
+<div class="layout d-flex">
 
-<!-- Main Container -->
-<div class="container mt-4">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar bg-dark text-white" [class.collapsed]="isSidebarCollapsed">
 
-  <!-- Welcome Section -->
-  <div class="alert alert-success text-center">
-    <h4>Welcome to Dashboard 🎉</h4>
-    <p>You have successfully logged in.</p>
+    <div class="logo p-3">
+      <h5 class="mb-0">🛒 KiranaPro</h5>
+      <small class="text-muted">Store Management</small>
+    </div>
+
+    <div class="px-3 mb-3">
+      <input type="text" class="form-control form-control-sm" placeholder="🔍 Search menu...">
+    </div>
+
+    <ul class="nav flex-column px-2">
+
+      <li class="nav-item" *ngFor="let item of menuItems"
+          (click)="setActive(item)"
+          [class.active-item]="activeMenu === item.name">
+
+        <a class="nav-link d-flex align-items-center gap-2">
+          <i class="{{item.icon}}"></i>
+          <span *ngIf="!isSidebarCollapsed">{{item.name}}</span>
+        </a>
+
+      </li>
+
+    </ul>
+
+  </aside>
+
+  <!-- ===== MAIN AREA ===== -->
+  <div class="main w-100">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-dark bg-dark px-3 d-flex justify-content-between shadow-sm">
+
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-outline-light btn-sm" (click)="toggleSidebar()">
+          <i class="bi bi-list"></i>
+        </button>
+        <span class="fw-semibold">Shree Ganesh Kirana Store</span>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <i class="bi bi-bell text-white fs-5 notification-icon"></i>
+
+        <div class="dropdown">
+          <button class="btn btn-outline-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+           <i class="bi bi-person-circle"></i> {{ username || 'User' }}
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item"><i class="bi bi-person"></i> Profile</a></li>
+            <li><a class="dropdown-item"><i class="bi bi-gear"></i> Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" (click)="logout()">
+              <i class="bi bi-box-arrow-right"></i> Logout
+            </a></li>
+          </ul>
+        </div>
+      </div>
+
+    </nav>
+
+    <!-- ===== CONTENT ===== -->
+  <div class="container-fluid p-4">
+     <router-outlet></router-outlet>  <!-- 👈 VERY IMPORTANT -->
+  </div>
   </div>
 
-  <!-- Cards Section -->
-  <div class="row">
-
-    <div class="col-md-4">
-      <div class="card shadow mb-4">
-        <div class="card-body text-center">
-          <h5 class="card-title">Users</h5>
-          <p class="card-text">Manage all registered users</p>
-          <button class="btn btn-primary w-100">View Users</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card shadow mb-4">
-        <div class="card-body text-center">
-          <h5 class="card-title">Profile</h5>
-          <p class="card-text">View and update your profile</p>
-          <button class="btn btn-success w-100">Edit Profile</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card shadow mb-4">
-        <div class="card-body text-center">
-          <h5 class="card-title">Settings</h5>
-          <p class="card-text">Application configuration</p>
-          <button class="btn btn-warning w-100">Settings</button>
-        </div>
-      </div>
-    </div>
-
-  </div>
 </div>

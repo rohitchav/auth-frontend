@@ -1,0 +1,63 @@
+/* 🌈 Gradient Background */
+.container-fluid {
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* 🧾 Card Styling */
+.card {
+  border: none;
+  border-radius: 16px;
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* 🔘 Buttons */
+.btn-primary {
+  background: linear-gradient(45deg, #6366f1, #4f46e5);
+  border: none;
+}
+
+.btn-success {
+  background: linear-gradient(45deg, #22c55e, #16a34a);
+  border: none;
+}
+
+.btn-warning {
+  background: linear-gradient(45deg, #facc15, #eab308);
+  border: none;
+}
+
+.btn-danger {
+  background: linear-gradient(45deg, #ef4444, #dc2626);
+  border: none;
+}
+
+/* 🧮 Table Styling */
+.table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table thead {
+  background: #f1f5f9;
+}
+
+.table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ✨ Input Fields */
+input.form-control {
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+input.form-control:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 5px rgba(99, 102, 241, 0.5);
+}

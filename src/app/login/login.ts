@@ -23,9 +23,8 @@ export class Login {
   login() {
 
     this.auth.login(this.user).subscribe({
-
       next: (response: any) => {
-
+          
         Swal.fire({
           icon: 'success',
           title: 'Login Successful',
@@ -34,6 +33,10 @@ export class Login {
         }).then(() => {
 
           localStorage.setItem("token", response.token);
+          localStorage.setItem("username", response.username);
+          localStorage.setItem("userId", response.userId);
+           
+          console.log(response.userId)
           this.router.navigate(['/dashboard']);
 
         });
